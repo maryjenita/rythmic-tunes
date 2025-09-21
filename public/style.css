@@ -1,0 +1,124 @@
+/* Body and full-page background */
+body {
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #076b61, #b2f7ef);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Full-page watermark */
+body::before {
+  content: "Rythm Tunes";
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  font-size: 25em; /* big enough to cover */
+  font-style: italic;
+  font-weight: 700;
+  color: rgba(182, 23, 23, 0.67); /* very subtle */
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Music player card */
+.player {
+  background: linear-gradient(135deg, #004d40, #26a69a);
+  padding: 30px;
+  border-radius: 25px;
+  width: 400px;
+  text-align: center; 
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  color: #101010;
+  position: relative;
+  z-index: 1; /* ensure player is above the watermark */
+  overflow: hidden;
+}
+
+/* Player title */
+.player h2 {
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Rotating disk */
+.disk {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background-image: url('images/cd.jpg');
+  background-size: cover;
+  margin: 20px auto 40px auto;
+  animation: spin 10s linear infinite;
+  animation-play-state: paused; /* start paused, run on play */
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+/* Controls */
+.controls {
+  margin-top: 30px;
+}
+
+button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  padding: 14px 20px;
+  margin: 0 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* Progress bar and time display */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+#current-time, #duration {
+  font-size: 0.9em;
+  width: 40px;
+}
+
+#progress {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #1db954;
+  transition: width 0.1s linear;
+}
+
+.title {
+  font-style: italic;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <div class="player" id="player">
+    <h2 id="title"><i>Track Title</i></h2>
+    <audio id="audio"></audio>
+  
+    <!-- Rotating disk for album art / visual -->
+    <div class="disk" id="disk"></div>
+  
+    <!-- Progress bar with current time / duration -->
+    <div class="progress-container">
+      <span id="current-time">0:00</span>
+      <div id="progress">
+        <div id="progress-bar"></div>
+      </div>
+      <span id="duration">0:00</span>
+    </div>
+  
+    <!-- Controls -->
+    <div class="controls">
+      <button id="prev">⏮️</button>
+      <button id="play">▶️</button>
+      <button id="next">⏭️</button>
+    </div>
+  </div>
+  
+<script src="main.js"></script>
+</body>
+</html>
